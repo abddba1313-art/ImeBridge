@@ -1,5 +1,8 @@
 # 输入翻译桥 ImeBridge
 
+![演示](demo.gif)
+
+
 > 把任意输入框变成翻译器：打字实时出译文、划词自动翻译、一键写回原文替换。
 > **单个 exe + 一个 GGUF 模型文件，完全离线，不需要 Ollama / LM Studio / Python。**
 
