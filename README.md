@@ -147,3 +147,12 @@ trigger SmartScreen on first run; antivirus may false-positive on PyInstaller ex
 from source to be safe.
 
 MIT licensed. Models carry their own licenses (Tencent Hy-MT community license).
+
+---
+
+## 同作者的其他仓库
+
+- **[qwen4-7900xt-strata-tuning](https://github.com/abddba1313-art/qwen4-7900xt-strata-tuning)** — 单张 RX 7900 XT 上跑 Qwen4-35B-A3B 的 Strata 全记录：**4,733 tok/s @47K prefill**、178.9 tok/s decode、逐核 golden test，20 节踩坑与回滚
+- **[longctx-proxy](https://github.com/abddba1313-art/longctx-proxy)** — 长上下文任务监测：先量出模型到底记得多少，压缩排第二
+- **[ImeBridge](https://github.com/abddba1313-art/ImeBridge)** — Windows 离线输入翻译桥，单 exe + GGUF，不要 Ollama
+- **[Strata-1](https://github.com/abddba1313-art/Strata-1)** — Qwen3.8-Flash-Next 一键安装（Windows / Linux），本地 OpenAI / Anthropic 端点
