@@ -24,7 +24,8 @@
 | **双语方向** | 划词窗自带「源语言 → 目标语言」双选框，与镜像小窗方向互相独立 |
 
 翻译引擎默认是本机跑的 **腾讯 Hy-MT2 / Hy-MT3-1.8B GGUF**（经 llama.cpp `llama-server`），
-也支持接入任意 **OpenAI 兼容云端 API**（设置里填地址 + Key 即可，Key 用 Windows DPAPI 加密落盘）。
+也支持接入任意 **OpenAI 兼容云端 API**（设置里填地址 + Key 即可，Key 用 Windows DPAPI 加密落盘），
+或本机的 OpenAI 兼容服务——比如 **Strata**：`http://127.0.0.1:8080/v1`，设置里填地址、Key 留空即可（llama.cpp / Ollama 同理）。
 源码保留了旧版 NLLB 路由代码以保持与 12.0 EXE 的二进制行为一致，但当前发布包不再附带
 NLLB 旁路服务，配置文件中也已移除相关启动项；实际翻译由主模型或云端 API 完成。
 
@@ -85,7 +86,7 @@ python build_exe.py
 
 - **1.8B 小模型的能力边界**：英/日/韩/俄/葡/法等高资源语言很稳；哈萨克/吉尔吉斯/乌兹别克
   这类低资源语言在小模型上会复读/漂语种——这不是本工具的 bug，是模型没学过。
-  解法：换更大的模型，或切云端大模型 API。
+  解法：换更大的模型，切云端大模型 API，或接本机已装的 Strata（`http://127.0.0.1:8080/v1`）。
 - **划词通道能力差异**：UIA 暴露选区的程序（浏览器、Electron、QQNT、Office、记事本）走非入侵读取；
   微信 4.x / 旧 QQ 这类自绘程序读不到，只能热键降级为「Ctrl+C → 读剪贴板 → 还原」，一个按键都不会多发。
 - Chromium/Electron 默认不开网页无障碍树，本工具会主动「踢醒」它（oleacc），个别版本首弹会慢半拍。
@@ -126,7 +127,8 @@ with one-key undo.
 Out of the box, fully offline: put `llama-server.exe` + `Hy-MT2-1.8B-Q8_0.gguf` next to the app,
 double-click one `.bat`. No Ollama, no LM Studio, no Python, no account, nothing leaves your
 machine. (Optionally point it at any OpenAI-compatible cloud API instead; the API key is
-stored DPAPI-encrypted.)
+stored DPAPI-encrypted. The same field takes a local OpenAI-compatible endpoint, e.g. Strata at
+`http://127.0.0.1:8080/v1` with the key left empty.)
 
 Highlights:
 
@@ -142,7 +144,8 @@ Highlights:
   (`max_tokens`-less 400-retry), and per-field DPAPI-encrypted secrets.
 
 Known limits (measured, not marketing): the bundled 1.8B model is genuinely weak on
-Kazakh/Kyrgyz/Uzbek — use a larger model or a cloud model for those. Unsigned binaries
+Kazakh/Kyrgyz/Uzbek — use a larger model, a cloud model, or a local Strata endpoint
+(http://127.0.0.1:8080/v1) for those. Unsigned binaries
 trigger SmartScreen on first run; antivirus may false-positive on PyInstaller exes — build
 from source to be safe.
 
